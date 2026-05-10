@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Document</title>
+</head>
+<body>
+      <div class="container">
+
+    <h1>🌸 Feliz Dia das Mães 🌸</h1>
+
+    <p>
+      Mãe, você é a luz que ilumina nossos caminhos,
+      o amor que aquece nossos corações
+      e a força que inspira todos os dias.
+    </p>
+
+    <button class="btn" onclick="mostrarMensagem()">
+      Clique Aqui 💖
+    </button>
+
+    <div class="mensagem" id="mensagem">
+      Você é a melhor mãe do mundo! ❤️
+    </div>
+
+  </div>
+
+  <script>
+
+    function mostrarMensagem(){
+      document.getElementById("mensagem").style.display = "block";
+    }
+
+    // Criar corações animados
+    function criarCoracao(){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+
+      heart.style.animationDuration =
+      (Math.random() * 3 + 5) + "s";
+
+      heart.style.background =
+      `hsl(${Math.random()*30+330}, 100%, 70%)`;
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(criarCoracao, 300);
+
+  </script>
+</body>
+</html>
